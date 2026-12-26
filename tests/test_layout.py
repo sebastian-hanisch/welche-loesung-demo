@@ -134,6 +134,6 @@ def test_reihenfolge_der_abschnitte_auf_der_seite():
     headings = [h.value for h in at.main.subheader]
     assert headings == ["🔬 Nur die Liste umsortiert", "🔬 Dieselben Würfel, andere Regel", "🔬 Wer wird bevorzugt?",
                         "🚧 Wo die Annahmen enden"]
-    assert [e.label for e in at.main.expander][0] == "So funktioniert das Neuziehen"
+    assert [e.label for e in at.main.expander][:2] == ["💬 In einfachen Worten", "So funktioniert das Neuziehen"]
     assert [e.label for e in at.main.expander][-1] == "📐 Mathematische Formulierung"
     assert not at.tabs

@@ -97,6 +97,19 @@ Die Seite „Neu würfeln, bis es passt“ dieser Reihe fragt, ob das Neuziehen 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/welche-loesung-bekommt-man-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Zwölf Straßen eines kleinen Netzes bekommen per Münzwurf eine Richtung. Verletzt eine Kreuzung eine Regel, würfelt man nur ihre Straßen neu, bis alles passt. Die Seite fragt nicht, ob man ein gültiges Ergebnis findet, sondern wie oft jedes herauskommt.
+
+Ist nur verboten, dass aus einer Kreuzung keine Straße hinausführt, kommt jedes gültige Ergebnis gleich oft. Darf außerdem keine Kreuzung ohne Zufahrt sein, sind manche häufiger als andere, und das hängt auch daran, welche verletzte Stelle man zuerst repariert. Alles neu zu würfeln wäre gerecht, kostet aber viel mehr Würfe. Das Netz ist ausgedacht, die Häufigkeiten sind dafür berechnet.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/welche-loesung-bekommt-man-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Neuziehen", expanded=True):
     st.markdown(
         """
@@ -363,6 +376,23 @@ st.markdown(ev.limits_markdown())
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/welche-loesung-bekommt-man-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind das Netz, die schlechten Ereignisse und eine Auswahlregel; gesucht ist die Wahrscheinlichkeit, mit der jede Lösung herauskommt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n = 12$ | Zahl der Straßen; ein Zustand $s$ legt jede Richtung fest ($2^{12} = 4096$ Zustände) |
+| $A_j$ | schlechtes Ereignis $j$ (Kreuzung ohne Ausfahrt oder ohne Einfahrt); es hängt an $k_j$ Straßen $\mathrm{var}(A_j)$ |
+| $V(s)$, $B$, $Z$ | in $s$ eingetretene Ereignisse; Zustände mit mindestens einem; Zahl der Lösungen |
+| $w_j(s)$ | Wahrscheinlichkeit, mit der die Auswahlregel in $s$ das Ereignis $A_j$ wählt |
+| $u(s)$ | erwartete Zahl der Besuche eines verletzten Zustands $s$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/welche-loesung-bekommt-man-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind das Netz, die schlechten Ereignisse und eine Auswahlregel; gesucht ist die Wahrscheinlichkeit, mit der jede Lösung herauskommt.
